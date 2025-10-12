@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS:GO Chat Builder</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .builder-panel {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .preview-panel {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            text-align: center;
+            grid-column: 1 / -1;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .message-builder {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        select, input[type="text"], input[type="checkbox"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+        
+        select option {
+            background: #2a2a2a;
+            color: white;
+        }
+        
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .message-type-colors {
+            font-size: 12px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(255, 65, 108, 0.4);
+        }
+        
+        .messages-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .message-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            border-left: 4px solid #ffd700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .message-preview {
+            flex: 1;
+            font-family: monospace;
+            font-size: 13px;
+        }
+        
+        .kill-color { color: #ff4040; }
+        .team-color { color: #63ff63; }
+        .all-color { color: #ffffff; }
+        .system-color { color: #ffff63; }
+        .money-color { color: #00ff00; }
+        .dead-color { color: #ff4040; }
+        
+        .preview-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            margin: 20px 0;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .chat-name-input {
+            margin-bottom: 20px;
+        }
+        
+        .loading {
+            display: none;
+            color: #ffd700;
+            font-style: italic;
+        }
+        
+        .error {
+            color: #ff4040;
+            background: rgba(255, 64, 64, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .success {
+            color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 CS:GO Chat Builder</h1>
+        
+        <div class="builder-panel">
+            <div style="margin-bottom: 20px; text-align: center;">
+                <button class="btn btn-secondary" onclick="switchMode('chat')" id="chatModeBtn">💬 Chat Mode</button>
+                <button class="btn" onclick="switchMode('killfeed')" id="killfeedModeBtn">🎯 Killfeed Mode</button>
+            </div>
+            
+            <div id="chatMode">
+                <h2>Build Your Chat</h2>
+            
+            <div class="message-builder">
+                <div class="form-group">
+                    <label for="messageType">Message Type:</label>
+                    <select id="messageType" onchange="updateFormFields()">
+                        <option value="all">All Chat (White)</option>
+                        <option value="team">Team Chat (Green)</option>
+                        <option value="kill">Kill Feed (Red)</option>
+                        <option value="system">System Message (Yellow)</option>
+                        <option value="money">Money Reward (Bright Green)</option>
+                    </select>
+                    <div class="message-type-colors">
+                        💡 Colors: All=White, Team=Green, Kill=Red, System=Yellow, Money=Bright Green
+                    </div>
+                </div>
+                
+                <div id="playerFields">
+                    <div class="form-group">
+                        <label for="playerName">Player Name:</label>
+                        <input type="text" id="playerName" placeholder="Enter player name..." value="Player">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messageText">Message:</label>
+                        <input type="text" id="messageText" placeholder="Enter message..." value="Hello world!">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="isDead"> Dead Player (*DEAD* prefix)
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="killFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="killerName">Killer:</label>
+                        <input type="text" id="killerName" placeholder="Killer name..." value="Player1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="victimName">Victim:</label>
+                        <input type="text" id="victimName" placeholder="Victim name..." value="Player2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weaponName">Weapon:</label>
+                        <select id="weaponName">
+                            <option value="AK-47">AK-47</option>
+                            <option value="M4A4">M4A4</option>
+                            <option value="AWP">AWP</option>
+                            <option value="Deagle">Desert Eagle</option>
+                            <option value="knife">Knife</option>
+                            <option value="Glock-18">Glock-18</option>
+                            <option value="USP-S">USP-S</option>
+                            <option value="Famas">Famas</option>
+                            <option value="Galil AR">Galil AR</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="isHeadshot"> Headshot (💀)
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="systemFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="systemMessage">System Message:</label>
+                        <select id="systemMessage" onchange="updateSystemMessage()">
+                            <option value="custom">Custom Message</option>
+                            <option value="Round will start in 5 seconds">Round Starting</option>
+                            <option value="Bomb has been planted">Bomb Planted</option>
+                            <option value="Bomb has been defused">Bomb Defused</option>
+                            <option value="Counter-Terrorists win!">CT Win</option>
+                            <option value="Terrorists win!">T Win</option>
+                            <option value="Match point!">Match Point</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customSystemText">Custom Text:</label>
+                        <input type="text" id="customSystemText" placeholder="Enter custom system message...">
+                    </div>
+                </div>
+                
+                <div id="moneyFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="moneyAmount">Money Amount:</label>
+                        <select id="moneyAmount">
+                            <option value="300">$300 (Kill Reward)</option>
+                            <option value="500">$500 (Assist)</option>
+                            <option value="1500">$1500 (Round Win)</option>
+                            <option value="3250">$3250 (Bomb Plant)</option>
+                            <option value="2500">$2500 (Defuse)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="addMessage()">➕ Add Message</button>
+            </div>
+            
+            <div class="messages-list" id="messagesList">
+                <p style="text-align: center; opacity: 0.6;">No messages added yet. Add some messages above!</p>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="clearMessages()">🗑️ Clear All</button>
+                <button class="btn btn-secondary" onclick="loadPreset('toxic')">😈 Load Toxic</button>
+                <button class="btn btn-secondary" onclick="loadPreset('wholesome')">😇 Load Wholesome</button>
+            </div>
+            </div>
+            
+            <!-- Killfeed Mode -->
+            <div id="killfeedMode" style="display: none;">
+                <h2>🎯 AWP Killfeed Generator</h2>
+                
+                <div class="message-builder">
+                    <div class="form-group">
+                        <label for="killerNameKF">Killer Name:</label>
+                        <input type="text" id="killerNameKF" placeholder="Enter killer name..." value="AWP_God">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="killerTeamKF">Killer Team:</label>
+                        <select id="killerTeamKF">
+                            <option value="ct">Counter-Terrorist (Blue)</option>
+                            <option value="t">Terrorist (Orange)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="victimNameKF">Victim Name:</label>
+                        <input type="text" id="victimNameKF" placeholder="Enter victim name..." value="Enemy">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="victimTeamKF">Victim Team:</label>
+                        <select id="victimTeamKF">
+                            <option value="t">Terrorist (Orange)</option>
+                            <option value="ct">Counter-Terrorist (Blue)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="headshotKF"> Headshot Kill (💀)
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="wallbangKF"> Wallbang Kill
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="noscopeKF"> No Scope Kill
+                        </label>
+                    </div>
+                    
+                    <button class="btn" onclick="addKillfeed()">➕ Add AWP Kill</button>
+                </div>
+                
+                <div class="messages-list" id="killfeedList">
+                    <p style="text-align: center; opacity: 0.6;">No kills added yet. Add some AWP frags above!</p>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="clearKillfeeds()">🗑️ Clear All</button>
+                    <button class="btn btn-secondary" onclick="loadKillfeedPreset('ace')">🔥 Load ACE</button>
+                    <button class="btn btn-secondary" onclick="loadKillfeedPreset('clutch')">⚡ Load Clutch</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="preview-panel">
+            <h2>Preview & Download</h2>
+            
+            <div class="chat-name-input">
+                <label for="chatName">Chat Name:</label>
+                <input type="text" id="chatName" placeholder="my_custom_chat" value="my_custom_chat">
+            </div>
+            
+            <button class="btn" onclick="generateChat()">🎨 Generate Chat Image</button>
+            
+            <div class="loading" id="loading">
+                ⏳ Generating your chat...
+            </div>
+            
+            <div class="error" id="error"></div>
+            <div class="success" id="success"></div>
+            
+            <div id="previewContainer">
+                <img id="previewImage" class="preview-image" style="display: none;" alt="Chat Preview">
+                <div id="downloadSection" style="display: none; margin-top: 20px;">
+                    <button class="btn" onclick="downloadChat()">💾 Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messages = [];
+        let killfeeds = [];
+        let currentFilename = '';
+        let currentMode = 'chat';
+
+        function updateFormFields() {
+            const messageType = document.getElementById('messageType').value;
+            
+            // Hide all field groups
+            document.getElementById('playerFields').style.display = 'none';
+            document.getElementById('killFields').style.display = 'none';
+            document.getElementById('systemFields').style.display = 'none';
+            document.getElementById('moneyFields').style.display = 'none';
+            
+            // Show relevant fields
+            if (messageType === 'kill') {
+                document.getElementById('killFields').style.display = 'block';
+            } else if (messageType === 'system') {
+                document.getElementById('systemFields').style.display = 'block';
+            } else if (messageType === 'money') {
+                document.getElementById('moneyFields').style.display = 'block';
+            } else {
+                document.getElementById('playerFields').style.display = 'block';
+            }
+        }
+
+        function updateSystemMessage() {
+            const select = document.getElementById('systemMessage');
+            const customText = document.getElementById('customSystemText');
+            
+            if (select.value === 'custom') {
+                customText.style.display = 'block';
+            } else {
+                customText.style.display = 'none';
+                customText.value = select.value;
+            }
+        }
+
+        function addMessage() {
+            const messageType = document.getElementById('messageType').value;
+            let message = { type: messageType };
+            
+            if (messageType === 'kill') {
+                message.killer = document.getElementById('killerName').value || 'Player1';
+                message.victim = document.getElementById('victimName').value || 'Player2';
+                message.weapon = document.getElementById('weaponName').value;
+                message.headshot = document.getElementById('isHeadshot').checked;
+            } else if (messageType === 'system') {
+                const systemSelect = document.getElementById('systemMessage');
+                if (systemSelect.value === 'custom') {
+                    message.text = document.getElementById('customSystemText').value || 'System message';
+                } else {
+                    message.text = systemSelect.value;
+                }
+            } else if (messageType === 'money') {
+                const amount = document.getElementById('moneyAmount').value;
+                message.text = `+$${amount}`;
+                message.type = 'money';
+            } else {
+                message.player = document.getElementById('playerName').value || 'Player';
+                message.text = document.getElementById('messageText').value || 'Hello world!';
+                if (document.getElementById('isDead').checked) {
+                    message.dead = true;
+                }
+            }
+            
+            messages.push(message);
+            updateMessagesList();
+            
+            // Clear form
+            document.getElementById('playerName').value = 'Player';
+            document.getElementById('messageText').value = 'Hello world!';
+            document.getElementById('isDead').checked = false;
+            document.getElementById('isHeadshot').checked = false;
+        }
+
+        function removeMessage(index) {
+            messages.splice(index, 1);
+            updateMessagesList();
+        }
+
+        function updateMessagesList() {
+            const container = document.getElementById('messagesList');
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<p style="text-align: center; opacity: 0.6;">No messages added yet. Add some messages above!</p>';
+                return;
+            }
+            
+            container.innerHTML = messages.map((msg, index) => {
+                let preview = '';
+                let colorClass = 'all-color';
+                
+                if (msg.type === 'kill') {
+                    preview = `${msg.killer} ${msg.weapon} ${msg.headshot ? '💀' : ''} ${msg.victim}`;
+                    colorClass = 'kill-color';
+                } else if (msg.type === 'team') {
+                    preview = `(Team) ${msg.player}: ${msg.text}`;
+                    colorClass = 'team-color';
+                } else if (msg.type === 'system') {
+                    preview = msg.text;
+                    colorClass = 'system-color';
+                } else if (msg.type === 'money') {
+                    preview = msg.text;
+                    colorClass = 'money-color';
+                } else {
+                    const deadPrefix = msg.dead ? '*DEAD* ' : '';
+                    preview = `${deadPrefix}${msg.player}: ${msg.text}`;
+                    colorClass = msg.dead ? 'dead-color' : 'all-color';
+                }
+                
+                return `
+                    <div class="message-item">
+                        <div class="message-preview ${colorClass}">${preview}</div>
+                        <button class="btn btn-danger" onclick="removeMessage(${index})" style="padding: 5px 10px; margin: 0;">✖</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearMessages() {
+            messages = [];
+            updateMessagesList();
+        }
+
+        function loadPreset(type) {
+            if (type === 'toxic') {
+                messages = [
+                    {type: 'all', player: 'xX_ProGamer_Xx', text: 'ez noobs', dead: false},
+                    {type: 'team', player: 'SaltyKid', text: 'this team is trash'},
+                    {type: 'kill', killer: 'Clutch_Master', victim: 'SaltyKid', weapon: 'knife', headshot: false},
+                    {type: 'all', player: 'SaltyKid', text: 'HACKER!!!', dead: true},
+                ];
+            } else if (type === 'wholesome') {
+                messages = [
+                    {type: 'team', player: 'NiceGuy', text: 'good try team!'},
+                    {type: 'all', player: 'Enemy_Player', text: 'nice shot!'},
+                    {type: 'kill', killer: 'Teammate', victim: 'Enemy_Player', weapon: 'AK-47', headshot: true},
+                    {type: 'all', player: 'Enemy_Player', text: 'gg wp', dead: true},
+                ];
+            }
+            updateMessagesList();
+        }
+
+        async function generateChat() {
+            if (messages.length === 0) {
+                showError('Please add at least one message!');
+                return;
+            }
+            
+            const chatName = document.getElementById('chatName').value || 'my_custom_chat';
+            
+            showLoading(true);
+            hideError();
+            hideSuccess();
+            
+            try {
+                const response = await fetch('/api/generate_chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        messages: messages,
+                        name: chatName
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('previewImage').src = result.image_data;
+                    document.getElementById('previewImage').style.display = 'block';
+                    document.getElementById('downloadSection').style.display = 'block';
+                    currentFilename = chatName + '.png';
+                    showSuccess('Chat generated successfully! 🎉');
+                } else {
+                    showError(result.error || 'Failed to generate chat');
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function downloadChat() {
+            if (currentFilename) {
+                window.open(`/api/download_chat/${currentFilename}`, '_blank');
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        function hideSuccess() {
+            document.getElementById('success').style.display = 'none';
+        }
+
+        // Mode switching functions
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            if (mode === 'chat') {
+                document.getElementById('chatMode').style.display = 'block';
+                document.getElementById('killfeedMode').style.display = 'none';
+                document.getElementById('chatModeBtn').className = 'btn btn-secondary';
+                document.getElementById('killfeedModeBtn').className = 'btn';
+            } else {
+                document.getElementById('chatMode').style.display = 'none';
+                document.getElementById('killfeedMode').style.display = 'block';
+                document.getElementById('chatModeBtn').className = 'btn';
+                document.getElementById('killfeedModeBtn').className = 'btn btn-secondary';
+            }
+        }
+
+        // Killfeed functions
+        function addKillfeed() {
+            const killer = document.getElementById('killerNameKF').value || 'AWP_God';
+            const victim = document.getElementById('victimNameKF').value || 'Enemy';
+            const killerTeam = document.getElementById('killerTeamKF').value;
+            const victimTeam = document.getElementById('victimTeamKF').value;
+            const headshot = document.getElementById('headshotKF').checked;
+            const wallbang = document.getElementById('wallbangKF').checked;
+            const noscope = document.getElementById('noscopeKF').checked;
+            
+            const killfeed = {
+                type: 'killfeed',
+                killer: killer,
+                victim: victim,
+                killer_team: killerTeam,
+                victim_team: victimTeam,
+                weapon: 'AWP',
+                headshot: headshot,
+                wallbang: wallbang,
+                noscope: noscope
+            };
+            
+            killfeeds.push(killfeed);
+            updateKillfeedList();
+            
+            // Clear form
+            document.getElementById('victimNameKF').value = 'Enemy';
+            document.getElementById('headshotKF').checked = false;
+            document.getElementById('wallbangKF').checked = false;
+            document.getElementById('noscopeKF').checked = false;
+        }
+
+        function removeKillfeed(index) {
+            killfeeds.splice(index, 1);
+            updateKillfeedList();
+        }
+
+        function updateKillfeedList() {
+            const container = document.getElementById('killfeedList');
+            
+            if (killfeeds.length === 0) {
+                container.innerHTML = '<p style="text-align: center; opacity: 0.6;">No kills added yet. Add some AWP frags above!</p>';
+                return;
+            }
+            
+            container.innerHTML = killfeeds.map((kill, index) => {
+                let modifiers = [];
+                if (kill.headshot) modifiers.push('💀');
+                if (kill.wallbang) modifiers.push('🧱');
+                if (kill.noscope) modifiers.push('👁️');
+                
+                const modifierText = modifiers.length > 0 ? ` ${modifiers.join(' ')}` : '';
+                const preview = `${kill.killer} AWP${modifierText} ${kill.victim}`;
+                
+                return `
+                    <div class="message-item">
+                        <div class="message-preview kill-color">${preview}</div>
+                        <button class="btn btn-danger" onclick="removeKillfeed(${index})" style="padding: 5px 10px; margin: 0;">✖</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearKillfeeds() {
+            killfeeds = [];
+            updateKillfeedList();
+        }
+
+        function loadKillfeedPreset(type) {
+            if (type === 'ace') {
+                killfeeds = [
+                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy1', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
+                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy2', weapon: 'AWP', headshot: false, wallbang: true, noscope: false},
+                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy3', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
+                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy4', weapon: 'AWP', headshot: false, wallbang: false, noscope: true},
+                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy5', weapon: 'AWP', headshot: true, wallbang: false, noscope: false}
+                ];
+            } else if (type === 'clutch') {
+                killfeeds = [
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher1', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher2', weapon: 'AWP', headshot: false, wallbang: false, noscope: true},
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'LastEnemy', weapon: 'AWP', headshot: true, wallbang: true, noscope: false}
+                ];
+            }
+            updateKillfeedList();
+        }
+
+        // Update generate function to handle both modes
+        async function generateChat() {
+            const dataToSend = currentMode === 'chat' ? messages : killfeeds;
+            
+            if (dataToSend.length === 0) {
+                showError(`Please add at least one ${currentMode === 'chat' ? 'message' : 'kill'}!`);
+                return;
+            }
+            
+            const chatName = document.getElementById('chatName').value || 'my_custom_chat';
+            
+            showLoading(true);
+            hideError();
+            hideSuccess();
+            
+            try {
+                const response = await fetch('/api/generate_chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        messages: dataToSend,
+                        name: chatName,
+                        mode: currentMode
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('previewImage').src = result.image_data;
+                    document.getElementById('previewImage').style.display = 'block';
+                    document.getElementById('downloadSection').style.display = 'block';
+                    currentFilename = chatName + '.png';
+                    showSuccess(`${currentMode === 'chat' ? 'Chat' : 'Killfeed'} generated successfully! 🎉`);
+                } else {
+                    showError(result.error || `Failed to generate ${currentMode}`);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Initialize
+        updateFormFields();
+        switchMode('chat');
+    </script>
+</body>
+</html>

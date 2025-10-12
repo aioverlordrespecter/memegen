@@ -1,0 +1,48 @@
+# Environment variables (contains API keys - DO NOT COMMIT)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Output folders
+output/
+temp_chats/
+
+# Test and development files
+test_*.py
+demo_*.py
+diagnose.py
+add_weapon_helper.py
+download_weapon_icons.py
+create_headshot_icon.py
+create_better_headshot_icon.py
+test_icons.py
+
+# Temporary HTML files in root
+*.html
+!templates/*.html
+
+# Alternative implementations not used by chat_builder
+killfeed_generator.py
+csgo_killfeed_html.py
+generate_killfeed.py
+
+# Documentation we don't need
+INTEGRATION_SUMMARY.md
+ADD_MORE_WEAPONS.md
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
