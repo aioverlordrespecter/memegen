@@ -1,0 +1,660 @@
+.armor{
+  padding: 5px 0px;
+}
+
+.armor > .btn-secondary{
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+
+
+.killfeed-result{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: url('https://i.imgur.com/xOVeYVI.png') no-repeat;
+  background-size: cover;
+  height: 500px;
+}
+
+.killfeed {
+  margin-top: 4px;
+  margin-right: 10px;
+  min-width: 100px;
+  position: relative;
+  height: 40px;
+  background: rgba(0,0,0,0.5);
+  border: 2px #B50000 solid;
+  border-radius: 6px;
+  padding: 0 10px;
+  transform: scale(1);
+  transition: .1s;
+  cursor: pointer;
+}
+
+.killfeed a{
+  text-decoration: none;
+  font-size: 20px;
+  font-family: 'Rajdhani', sans-serif !important;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.killfeed:hover .remover-killfeed{
+  opacity: .7;
+}
+
+.TR {
+  margin-left: 6px;
+  color: #ECCE51;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.TR:hover{
+  color: #ECCE51;
+}
+
+.CT {
+  margin-left: 6px;
+  color: #71A6FF;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.CT:hover{
+  color: #71A6FF;
+}
+
+.killfeed-esl {
+  margin-top: 4px;
+  margin-right: 10px;
+  min-width: 100px;
+  position: relative;
+  height: 40px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 6px;
+  padding: 0 10px;
+  transform: scale(1);
+  transition: .1s;
+  cursor: pointer;
+}
+
+.killfeed-esl a{
+  text-decoration: none;
+  font-size: 20px;
+  font-family: 'Rajdhani', sans-serif !important;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.killfeed-esl:hover .remover-killfeed{
+  opacity: .7;
+}
+
+.TR-esl {
+  margin-left: 6px;
+  color: #ECCE51;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.TR-esl:hover{
+  color: #ECCE51;
+}
+
+.CT-esl {
+  margin-left: 6px;
+  color: #71A6FF;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.CT-esl:hover{
+  color: #71A6FF;
+}
+
+.killfeed-blast {
+  margin-top: 4px;
+  margin-right: 10px;
+  min-width: 100px;
+  position: relative;
+  height: 40px;
+  background: rgba(0,0,55,0.6);
+  padding: 0px 10px;
+  transform: scale(1);
+  transition: .1s;
+  cursor: pointer;
+}
+
+.killfeed-blast a{
+  text-decoration: none;
+  margin-top: 2px;
+  font-size: 18px;
+  font-family: 'TT Norms Pro', sans-serif !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.killfeed-blast:hover .remover-killfeed{
+  opacity: .7;
+}
+
+.TR-blast {
+  margin-left: 6px;
+  color: #ff2350;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.TR-blast:hover{
+  color: #ff2350;
+}
+
+.CT-blast {
+  margin-left: 6px;
+  color: #4173ff;
+  line-height: 40px;
+  display: inline-block;
+  float: left;
+}
+
+.CT-blast:hover{
+  color: #4173ff;
+}
+
+.remover-killfeed{
+  position: absolute;
+  margin-left: -100px;
+  margin-top: 8px;
+  opacity: .0;
+  font-weight: 600;
+}
+
+
+.assist{
+  float: left;
+  margin-top: 5px;
+  margin-left: 8px;
+  color: #FFF;
+}
+
+.assist:hover{
+  color: #FFF;
+}
+
+.headshot {
+  margin: 3px 0px 0px 6px;
+  height: 30px;
+  width: 30px;
+  background-image: url(https://i.imgur.com/kJhdXGH.png);
+  background-size: cover;
+  float: left;
+}
+
+.flashbang-assist{
+  margin: 3px 0px 0px 6px;
+  height: 30px;
+  width: 30px;
+  background-image: url(https://i.imgur.com/yjlAb7y.png);
+  background-size: cover;
+  float: left;
+}
+
+.wallbang {
+  float: left;
+}
+
+.blinded {
+  margin: 7px 0px 0px 6px;
+  height: 25px;
+  width: 25px;
+  background: url(https://i.imgur.com/m1a5I2K.png);
+  background-size: cover;
+  float: left;
+}
+
+.smoke-killfeed {
+  margin: 3px 0px 0px 6px;
+  height: 35px;
+  width: 35px;
+  background: url(https://i.imgur.com/dq4Xqua.png);
+  background-size: cover;
+  float: left;
+}
+
+.no-scope {
+  margin: 7px 0px 0px 6px;
+  height: 27px;
+  width: 27px;
+  background: url(https://i.imgur.com/9f6HQOS.png);
+  background-size: cover;
+  float: left;
+}
+
+.wallbang {
+  margin: 7px 0px 0px 6px;
+  height: 25px;
+  width: 25px;
+  background: url(https://i.imgur.com/OsKtcbP.png);
+  background-size: cover;
+  float: left;
+}
+
+.weapon {
+  float: left;
+  margin-left: 8px;
+}
+
+.ak-47 {
+  margin-top: 5px;
+  height: 25px;
+  width: 88px;
+  background: url(http://i.imgur.com/fZlAs4p.png) no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.m4a4 {
+  margin-top: 5px;
+  height: 25px;
+  width: 70px;
+  background: url("https://i.imgur.com/0D6YVWy.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.m4a1s {
+  margin-top: 5px;
+  height: 25px;
+  width: 90px;
+  background: url("https://i.imgur.com/6U88lMz.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.aug {
+  margin-top: 5px;
+  height: 25px;
+  width: 70px;
+  background: url("https://i.imgur.com/knYDHsC.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.famas {
+  margin-top: 5px;
+  height: 25px;
+  width: 67px;
+  background: url("https://i.imgur.com/ZGeKmW2.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.galil {
+  margin-top: 5px;
+  height: 25px;
+  width: 90px;
+  background: url("https://i.imgur.com/CiqqMAZ.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.g3sg1 {
+  margin-top: 5px;
+  height: 25px;
+  width: 90px;
+  background: url("https://i.imgur.com/hPlVVMi.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.scar20 {
+  margin-top: 5px;
+  height: 25px;
+  width: 90px;
+  background: url("https://i.imgur.com/NQ2ERTq.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.sg {
+  margin-top: 5px;
+  height: 25px;
+  width: 73px;
+  background: url("https://i.imgur.com/NuBGmf1.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.ssg {
+  margin-top: 5px;
+  height: 25px;
+  width: 96px;
+  background: url("https://i.imgur.com/eSxUUSY.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.mac10 {
+  margin-top: 5px;
+  height: 25px;
+  width: 35px;
+  background: url("https://i.imgur.com/0THSHsK.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.mp9 {
+  margin-top: 5px;
+  height: 25px;
+  width: 63px;
+  background: url("https://i.imgur.com/vavr8uJ.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.mp7 {
+  margin-top: 5px;
+  height: 25px;
+  width: 40px;
+  background: url("https://i.imgur.com/2evhcwS.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.mp5 {
+  margin-top: 5px;
+  height: 25px;
+  width: 60px;
+  background: url("https://i.imgur.com/gF792he.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.p90 {
+  margin-top: 5px;
+  height: 25px;
+  width: 60px;
+  background: url("https://i.imgur.com/4vgrucM.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.ump {
+  margin-top: 5px;
+  height: 25px;
+  width: 70px;
+  background: url("https://i.imgur.com/Zdoak0E.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.bizon {
+  margin-top: 5px;
+  height: 25px;
+  width: 85px;
+  background: url("https://i.imgur.com/TOoppTV.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.usp {
+  margin-top: 8px;
+  height: 25px;
+  width: 80px;
+  background: url(http://i.imgur.com/dT1EGjU.png) no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+
+.awp {
+  margin-top: 3px;
+  height: 35px;
+  width: 120px;
+  background: url("http://i.imgur.com/i5Euh7o.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.glock {
+  margin-top: 8px;
+  height: 25px;
+  width: 50px;
+  background: url("https://i.imgur.com/SnbXHrD.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.p2000 {
+  margin-top: 8px;
+  height: 25px;
+  width: 35px;
+  background: url("https://i.imgur.com/drZc4cx.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.p250 {
+  margin-top: 8px;
+  height: 25px;
+  width: 35px;
+  background: url("https://i.imgur.com/zCq4FjH.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.deagle {
+  margin-top: 8px;
+  height: 25px;
+  width: 45px;
+  background: url("https://i.imgur.com/2ZSgEly.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.revolver {
+  margin-top: 5px;
+  height: 25px;
+  width: 52px;
+  background: url("https://i.imgur.com/3b16UZQ.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.elite {
+  margin-top: 5px;
+  height: 25px;
+  width: 75px;
+  background: url("https://i.imgur.com/qK87puj.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.cz {
+  margin-top: 5px;
+  height: 25px;
+  width: 40px;
+  background: url("https://i.imgur.com/DGIif9C.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.fiveseven {
+  margin-top: 5px;
+  height: 25px;
+  width: 36px;
+  background: url("https://i.imgur.com/eHov88Z.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.tec9 {
+  margin-top: 5px;
+  height: 25px;
+  width: 45px;
+  background: url("https://i.imgur.com/SQ0aWr4.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+
+.nova {
+  margin-top: 5px;
+  height: 25px;
+  width: 117px;
+  background: url("https://i.imgur.com/ezMFzTo.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.xm1014 {
+  margin-top: 5px;
+  height: 25px;
+  width: 117px;
+  background: url("https://i.imgur.com/1jjEovN.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.mag7 {
+  margin-top: 5px;
+  height: 25px;
+  width: 65px;
+  background: url("https://i.imgur.com/RLD7mmF.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.sawed {
+  margin-top: 5px;
+  height: 25px;
+  width: 120px;
+  background: url("https://i.imgur.com/M33patu.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.m249 {
+  margin-top: 5px;
+  height: 25px;
+  width: 80px;
+  background: url("https://i.imgur.com/YLurl0m.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.negev {
+  margin-top: 5px;
+  height: 25px;
+  width: 80px;
+  background: url("https://i.imgur.com/uZbhk2g.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.suicide {
+  margin-top: 8px;
+  height: 25px;
+  width: 40px;
+  background: url("https://i.imgur.com/pvn31Nb.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.burned {
+  margin-top: 8px;
+  height: 25px;
+  width: 33px;
+  background: url("https://i.imgur.com/fSmO322.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.hegranade {
+  margin-top: 8px;
+  height: 25px;
+  width: 20px;
+  background: url("https://i.imgur.com/GHMU1fp.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.bayonet {
+  margin-top: 8px;
+  height: 25px;
+  width: 80px;
+  background: url("https://i.imgur.com/iS36jO4.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.flip {
+  margin-top: 5px;
+  height: 25px;
+  width: 85px;
+  background: url("https://i.imgur.com/vxNpWQA.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.gut {
+  margin-top: 2px;
+  height: 25px;
+  width: 85px;
+  background: url("https://i.imgur.com/hbOpGPb.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.karambit {
+  margin-top: 2px;
+  height: 28px;
+  width: 80px;
+  background: url("https://i.imgur.com/SKIRszx.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.m9bayonet {
+  margin-top: 8px;
+  height: 25px;
+  width: 80px;
+  background: url("https://i.imgur.com/CGT0oVR.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.knifetr {
+  margin-top: 8px;
+  height: 20px;
+  width: 80px;
+  background: url("https://i.imgur.com/qTlxTwB.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.knifect {
+  margin-top: 8px;
+  height: 20px;
+  width: 80px;
+  background: url("https://i.imgur.com/wYor7X2.png") no-repeat;
+  background-size: cover;
+  float: left;
+}
+
+.zeus {
+  margin-top: 8px;
+  height: 25px;
+  width: 35px;
+  background: url("https://i.imgur.com/F743ogr.png") no-repeat;
+  background-size: cover;
+  float: left;
+}

@@ -37,6 +37,8 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
+            overflow-y: auto;
+            max-height: 95vh;
         }
         
         h1 {
@@ -162,10 +164,13 @@
         .dead-color { color: #ff4040; }
         
         .preview-image {
+            width: auto;
             max-width: 100%;
+            height: auto;
             border-radius: 10px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.3);
             margin: 20px 0;
+            display: block;
         }
         
         .controls {
@@ -210,6 +215,7 @@
             <div style="margin-bottom: 20px; text-align: center;">
                 <button class="btn btn-secondary" onclick="switchMode('chat')" id="chatModeBtn">💬 Chat Mode</button>
                 <button class="btn" onclick="switchMode('killfeed')" id="killfeedModeBtn">🎯 Killfeed Mode</button>
+                <button class="btn" onclick="switchMode('composite')" id="compositeModeBtn">🖼️ Composite Mode</button>
             </div>
             
             <div id="chatMode">
@@ -303,14 +309,18 @@
                 
                 <div id="moneyFields" style="display: none;">
                     <div class="form-group">
-                        <label for="moneyAmount">Money Amount:</label>
-                        <select id="moneyAmount">
-                            <option value="300">$300 (Kill Reward)</option>
-                            <option value="500">$500 (Assist)</option>
-                            <option value="1500">$1500 (Round Win)</option>
-                            <option value="3250">$3250 (Bomb Plant)</option>
-                            <option value="2500">$2500 (Defuse)</option>
-                        </select>
+                        <label for="moneyAmount">Money Amount (Green Text):</label>
+                        <input type="text" id="moneyAmount" placeholder="+$300" value="+$300">
+                        <div class="message-type-colors">
+                            💡 Enter any amount like +$300, +$150, etc. (will show in green)
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="moneyDescription">Description (Optional - White Text):</label>
+                        <input type="text" id="moneyDescription" placeholder="e.g. for eliminating an enemy">
+                        <div class="message-type-colors">
+                            💡 Leave empty for just green amount, or add white text description
+                        </div>
                     </div>
                 </div>
                 
@@ -330,54 +340,149 @@
             
             <!-- Killfeed Mode -->
             <div id="killfeedMode" style="display: none;">
-                <h2>🎯 AWP Killfeed Generator</h2>
-                
+                <h2>🎯 CS:GO Killfeed Generator</h2>
+
                 <div class="message-builder">
                     <div class="form-group">
-                        <label for="killerNameKF">Killer Name:</label>
-                        <input type="text" id="killerNameKF" placeholder="Enter killer name..." value="AWP_God">
+                        <label for="styleKF">Killfeed Style:</label>
+                        <select id="styleKF">
+                            <option value="csgo">CS:GO (Default)</option>
+                            <option value="blast">BLAST Pro Series</option>
+                            <option value="esl">ESL</option>
+                        </select>
                     </div>
-                    
+
+                    <div class="form-group">
+                        <label for="killerNameKF">Killer Name:</label>
+                        <input type="text" id="killerNameKF" placeholder="Enter killer name..." value="s1mple">
+                    </div>
+
                     <div class="form-group">
                         <label for="killerTeamKF">Killer Team:</label>
                         <select id="killerTeamKF">
-                            <option value="ct">Counter-Terrorist (Blue)</option>
-                            <option value="t">Terrorist (Orange)</option>
+                            <option value="CT">Counter-Terrorist (Blue)</option>
+                            <option value="TR">Terrorist (Orange)</option>
                         </select>
                     </div>
-                    
+
+                    <div class="form-group">
+                        <label for="assistNameKF">Assist Player (optional):</label>
+                        <input type="text" id="assistNameKF" placeholder="Leave empty for no assist">
+                    </div>
+
+                    <div class="form-group" id="assistTeamGroup" style="display: none;">
+                        <label for="assistTeamKF">Assist Team:</label>
+                        <select id="assistTeamKF">
+                            <option value="CT">Counter-Terrorist (Blue)</option>
+                            <option value="TR">Terrorist (Orange)</option>
+                        </select>
+                    </div>
+
                     <div class="form-group">
                         <label for="victimNameKF">Victim Name:</label>
-                        <input type="text" id="victimNameKF" placeholder="Enter victim name..." value="Enemy">
+                        <input type="text" id="victimNameKF" placeholder="Enter victim name..." value="NiKo">
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="victimTeamKF">Victim Team:</label>
                         <select id="victimTeamKF">
-                            <option value="t">Terrorist (Orange)</option>
-                            <option value="ct">Counter-Terrorist (Blue)</option>
+                            <option value="TR">Terrorist (Orange)</option>
+                            <option value="CT">Counter-Terrorist (Blue)</option>
                         </select>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label>
-                            <input type="checkbox" id="headshotKF"> Headshot Kill (💀)
-                        </label>
+                        <label for="weaponKF">Weapon:</label>
+                        <select id="weaponKF">
+                            <optgroup label="🔫 Rifles">
+                                <option value="ak-47">AK-47</option>
+                                <option value="m4a4">M4A4</option>
+                                <option value="m4a1s">M4A1-S</option>
+                                <option value="aug">AUG</option>
+                                <option value="sg">SG 553</option>
+                                <option value="famas">FAMAS</option>
+                                <option value="galil">Galil AR</option>
+                            </optgroup>
+                            <optgroup label="🎯 Sniper Rifles">
+                                <option value="awp">AWP</option>
+                                <option value="ssg">SSG 08 (Scout)</option>
+                                <option value="scar20">SCAR-20</option>
+                                <option value="g3sg1">G3SG1</option>
+                            </optgroup>
+                            <optgroup label="💨 SMGs">
+                                <option value="mp9">MP9</option>
+                                <option value="mac10">MAC-10</option>
+                                <option value="mp7">MP7</option>
+                                <option value="mp5">MP5-SD</option>
+                                <option value="ump">UMP-45</option>
+                                <option value="p90">P90</option>
+                                <option value="bizon">PP-Bizon</option>
+                            </optgroup>
+                            <optgroup label="🔫 Pistols">
+                                <option value="glock">Glock-18</option>
+                                <option value="usp">USP-S</option>
+                                <option value="p2000">P2000</option>
+                                <option value="p250">P250</option>
+                                <option value="deagle">Desert Eagle</option>
+                                <option value="revolver">R8 Revolver</option>
+                                <option value="elite">Dual Berettas</option>
+                                <option value="cz">CZ75-Auto</option>
+                                <option value="fiveseven">Five-SeveN</option>
+                                <option value="tec9">Tec-9</option>
+                            </optgroup>
+                            <optgroup label="💥 Shotguns">
+                                <option value="nova">Nova</option>
+                                <option value="xm1014">XM1014</option>
+                                <option value="mag7">MAG-7</option>
+                                <option value="sawed">Sawed-Off</option>
+                            </optgroup>
+                            <optgroup label="🔥 Heavy">
+                                <option value="m249">M249</option>
+                                <option value="negev">Negev</option>
+                            </optgroup>
+                            <optgroup label="🔪 Knives">
+                                <option value="bayonet">Bayonet</option>
+                                <option value="flip">Flip Knife</option>
+                                <option value="gut">Gut Knife</option>
+                                <option value="karambit">Karambit</option>
+                                <option value="m9bayonet">M9 Bayonet</option>
+                                <option value="knifetr">Knife (T)</option>
+                                <option value="knifect">Knife (CT)</option>
+                            </optgroup>
+                            <optgroup label="⚡ Equipment">
+                                <option value="hegranade">HE Grenade</option>
+                                <option value="molotov">Molotov</option>
+                                <option value="inferno">Incendiary Grenade</option>
+                                <option value="zeus">Zeus x27</option>
+                            </optgroup>
+                        </select>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label>
-                            <input type="checkbox" id="wallbangKF"> Wallbang Kill
-                        </label>
+                        <label style="color: #ff6b35;">Kill Modifiers:</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="headshotKF"> 💀 Headshot
+                            </label>
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="wallbangKF"> 🧱 Wallbang
+                            </label>
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="noscopeKF"> 👁️ No Scope
+                            </label>
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="blindedKF"> 😵 Blinded
+                            </label>
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="smokeKF"> 💨 Smoke Kill
+                            </label>
+                            <label style="color: white; font-weight: normal;">
+                                <input type="checkbox" id="flashassistKF"> ⚡ Flash Assist
+                            </label>
+                        </div>
                     </div>
-                    
-                    <div class="form-group">
-                        <label>
-                            <input type="checkbox" id="noscopeKF"> No Scope Kill
-                        </label>
-                    </div>
-                    
-                    <button class="btn" onclick="addKillfeed()">➕ Add AWP Kill</button>
+
+                    <button class="btn" onclick="addKillfeed()">➕ Add Kill</button>
                 </div>
                 
                 <div class="messages-list" id="killfeedList">
@@ -390,29 +495,219 @@
                     <button class="btn btn-secondary" onclick="loadKillfeedPreset('clutch')">⚡ Load Clutch</button>
                 </div>
             </div>
+
+            <!-- Composite Mode -->
+            <div id="compositeMode" style="display: none;">
+                <h2>🖼️ Composite Screenshot Generator</h2>
+                <p style="opacity: 0.8; font-size: 14px; margin-bottom: 20px;">
+                    Create realistic CS:GO gameplay screenshots by combining killfeed, chat, background, and foreground images!
+                </p>
+
+                <div class="message-builder">
+                    <h3 style="color: #ffd700; margin-bottom: 15px;">1. Killfeed & Chat</h3>
+
+                    <div class="form-group">
+                        <label>Use Killfeed From:</label>
+                        <select id="compositeKillfeedSource">
+                            <option value="current">Current Killfeed Tab</option>
+                            <option value="none">No Killfeed</option>
+                        </select>
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            💡 Build your killfeed in the Killfeed Mode tab first
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Use Chat From:</label>
+                        <select id="compositeChatSource">
+                            <option value="current">Current Chat Tab</option>
+                            <option value="none">No Chat</option>
+                        </select>
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            💡 Build your chat in the Chat Mode tab first
+                        </div>
+                    </div>
+
+                    <h3 style="color: #ffd700; margin: 20px 0 15px 0;">2. Background Image</h3>
+
+                    <div class="form-group">
+                        <label for="backgroundUpload">Upload Background (Optional):</label>
+                        <input type="file" id="backgroundUpload" accept="image/png,image/jpeg,image/jpg,image/webp" style="padding: 8px; background: rgba(255,255,255,0.1); cursor: pointer;" onchange="detectBackgroundResolution()">
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            💡 Upload a CS:GO map screenshot or any gameplay background
+                        </div>
+                        <div id="backgroundResolutionInfo" style="font-size: 12px; color: #00ff00; margin-top: 5px; display: none;">
+                            📐 Detected: <span id="detectedResolution"></span>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #ffd700; margin: 20px 0 15px 0;">3. Foreground Images (Layer up to 3!)</h3>
+
+                    <div class="form-group">
+                        <label for="foregroundUpload1">Foreground Layer 1 (Optional):</label>
+                        <input type="file" id="foregroundUpload1" accept="image/png,image/jpeg,image/jpg,image/webp,video/mp4,video/quicktime,video/x-msvideo" style="padding: 8px; background: rgba(255,255,255,0.1); cursor: pointer;">
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            🤖 Background auto-removed! Upload player, weapon, or any object.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foregroundUpload2">Foreground Layer 2 (Optional):</label>
+                        <input type="file" id="foregroundUpload2" accept="image/png,image/jpeg,image/jpg,image/webp,video/mp4,video/quicktime,video/x-msvideo" style="padding: 8px; background: rgba(255,255,255,0.1); cursor: pointer;">
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            🎨 Layer multiple elements for complex compositions!
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foregroundUpload3">Foreground Layer 3 (Optional):</label>
+                        <input type="file" id="foregroundUpload3" accept="image/png,image/jpeg,image/jpg,image/webp,video/mp4,video/quicktime,video/x-msvideo" style="padding: 8px; background: rgba(255,255,255,0.1); cursor: pointer;">
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                            🎬 <strong>VIDEO:</strong> Upload MP4/MOV to generate animated composite!
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="background: rgba(255, 107, 53, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(255, 107, 53, 0.3);">
+                        <label style="color: #fff; font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="removeForegroundBg" checked style="width: auto;">
+                            <div>
+                                <div>🤖 Auto-Remove Background (Slower, AI-powered)</div>
+                                <div style="font-size: 11px; opacity: 0.8; margin-top: 5px;">
+                                    ⚡ <strong>Uncheck for instant generation</strong> if your images already have transparent backgrounds!<br>
+                                    ⏱️ Background removal adds 5-15 seconds per image (not recommended for videos)
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <h3 style="color: #ffd700; margin: 20px 0 15px 0;">4. Canvas Settings</h3>
+
+                    <div class="form-group">
+                        <label for="canvasResolution">Resolution:</label>
+                        <select id="canvasResolution" onchange="updateCanvasSize()">
+                            <optgroup label="⚡ Auto-Detect">
+                                <option value="auto">🎯 Match Background (Auto-Detect Size)</option>
+                            </optgroup>
+                            <optgroup label="🖥️ Standard Resolutions">
+                                <option value="1920x1080" selected>1920x1080 (Full HD)</option>
+                                <option value="1280x720">1280x720 (HD)</option>
+                                <option value="2560x1440">2560x1440 (2K)</option>
+                                <option value="3840x2160">3840x2160 (4K)</option>
+                            </optgroup>
+                            <optgroup label="📱 Instagram">
+                                <option value="1080x1080">1080x1080 (Instagram Post - Square)</option>
+                                <option value="1080x1350">1080x1350 (Instagram Portrait)</option>
+                                <option value="1080x566">1080x566 (Instagram Landscape)</option>
+                                <option value="1080x1920">1080x1920 (Instagram Story/Reel)</option>
+                            </optgroup>
+                            <optgroup label="🐦 Twitter/X">
+                                <option value="1200x675">1200x675 (Twitter Post - 16:9)</option>
+                                <option value="1600x900">1600x900 (Twitter Post - Large)</option>
+                                <option value="1500x500">1500x500 (Twitter Header)</option>
+                                <option value="1080x1920">1080x1920 (Twitter Vertical)</option>
+                            </optgroup>
+                            <optgroup label="📘 Facebook">
+                                <option value="1200x630">1200x630 (Facebook Post)</option>
+                                <option value="820x312">820x312 (Facebook Cover)</option>
+                                <option value="1080x1920">1080x1920 (Facebook Story)</option>
+                            </optgroup>
+                            <optgroup label="📺 YouTube">
+                                <option value="1280x720">1280x720 (YouTube Thumbnail)</option>
+                                <option value="2560x1440">2560x1440 (YouTube Banner)</option>
+                            </optgroup>
+                            <optgroup label="🎮 Discord">
+                                <option value="1920x1080">1920x1080 (Discord Embed)</option>
+                                <option value="1024x1024">1024x1024 (Discord Avatar)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="compositeStyle">Killfeed Style:</label>
+                        <select id="compositeStyle">
+                            <option value="csgo">CS:GO (Default)</option>
+                            <option value="blast">BLAST Pro Series</option>
+                            <option value="esl">ESL</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="generateComposite()" style="font-size: 16px; padding: 15px 30px;">
+                        ✨ Generate Composite Screenshot
+                    </button>
+                </div>
+            </div>
         </div>
         
         <div class="preview-panel">
             <h2>Preview & Download</h2>
-            
+
             <div class="chat-name-input">
                 <label for="chatName">Chat Name:</label>
                 <input type="text" id="chatName" placeholder="my_custom_chat" value="my_custom_chat">
             </div>
-            
+
             <button class="btn" onclick="generateChat()">🎨 Generate Chat Image</button>
-            
+
             <div class="loading" id="loading">
                 ⏳ Generating your chat...
             </div>
-            
+
             <div class="error" id="error"></div>
             <div class="success" id="success"></div>
-            
-            <div id="previewContainer">
+
+            <div id="previewContainer" style="overflow-y: auto; max-height: 70vh;">
                 <img id="previewImage" class="preview-image" style="display: none;" alt="Chat Preview">
                 <div id="downloadSection" style="display: none; margin-top: 20px;">
                     <button class="btn" onclick="downloadChat()">💾 Download PNG</button>
+                    <button class="btn" id="downloadVideoBtn" onclick="downloadVideo()" style="display: none;">🎬 Download MP4</button>
+                    <button class="btn btn-secondary" id="editCompositeBtn" onclick="openCompositeEditor()" style="display: none;">✏️ Edit Composition</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Composite Editor Modal -->
+        <div id="compositeEditorModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow: auto;">
+            <div style="max-width: 95%; margin: 20px auto; background: rgba(30, 60, 114, 0.95); padding: 20px; border-radius: 15px; border: 2px solid #ffd700;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: #ffd700; margin: 0;">🎨 Edit Composition</h2>
+                    <button class="btn btn-danger" onclick="closeCompositeEditor()" style="padding: 8px 15px;">✖ Close</button>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <p style="margin: 0; color: #ffd700; font-size: 14px;">
+                        💡 <strong>Instructions:</strong> Drag elements to reposition • Use corner handles to resize • Click "Apply Changes" when done
+                    </p>
+                </div>
+
+                <!-- Interactive Canvas Container -->
+                <div id="editorCanvasContainer" style="position: relative; background: #000; margin: 0 auto; max-width: 100%; overflow: hidden; border: 2px solid #ffd700; border-radius: 10px;">
+                    <img id="editorBackgroundImage" style="width: 100%; height: auto; display: block; pointer-events: none;">
+
+                    <!-- Draggable Elements -->
+                    <div id="editorKillfeed" class="draggable-element" style="display: none; position: absolute; cursor: move; border: 2px solid #ff6b35; background: rgba(255, 107, 53, 0.1);">
+                        <img src="" style="width: 100%; height: 100%; pointer-events: none;">
+                        <div class="element-label" style="position: absolute; top: -25px; left: 0; background: #ff6b35; color: white; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: bold;">KILLFEED</div>
+                        <div class="resize-handle" style="position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background: #ff6b35; cursor: se-resize;"></div>
+                    </div>
+
+                    <div id="editorChat" class="draggable-element" style="display: none; position: absolute; cursor: move; border: 2px solid #00ff00; background: rgba(0, 255, 0, 0.1);">
+                        <img src="" style="width: 100%; height: 100%; pointer-events: none;">
+                        <div class="element-label" style="position: absolute; top: -25px; left: 0; background: #00ff00; color: black; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: bold;">CHAT</div>
+                        <div class="resize-handle" style="position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background: #00ff00; cursor: se-resize;"></div>
+                    </div>
+
+                    <div id="editorForeground" class="draggable-element" style="display: none; position: absolute; cursor: move; border: 2px solid #667eea; background: rgba(102, 126, 234, 0.1);">
+                        <img src="" style="width: 100%; height: 100%; pointer-events: none;">
+                        <div class="element-label" style="position: absolute; top: -25px; left: 0; background: #667eea; color: white; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: bold;">FOREGROUND</div>
+                        <div class="resize-handle" style="position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background: #667eea; cursor: se-resize;"></div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="applyCompositeChanges()" style="font-size: 16px; padding: 12px 30px;">✅ Apply Changes & Regenerate</button>
+                    <button class="btn btn-secondary" onclick="resetCompositePositions()">🔄 Reset to Default</button>
                 </div>
             </div>
         </div>
@@ -422,6 +717,7 @@
         let messages = [];
         let killfeeds = [];
         let currentFilename = '';
+        let currentVideoFilename = '';
         let currentMode = 'chat';
 
         function updateFormFields() {
@@ -474,8 +770,12 @@
                     message.text = systemSelect.value;
                 }
             } else if (messageType === 'money') {
-                const amount = document.getElementById('moneyAmount').value;
-                message.text = `+$${amount}`;
+                const amount = document.getElementById('moneyAmount').value.trim() || '+$300';
+                const description = document.getElementById('moneyDescription').value.trim();
+                message.amount = amount;
+                if (description) {
+                    message.description = description;
+                }
                 message.type = 'money';
             } else {
                 message.player = document.getElementById('playerName').value || 'Player';
@@ -493,6 +793,7 @@
             document.getElementById('messageText').value = 'Hello world!';
             document.getElementById('isDead').checked = false;
             document.getElementById('isHeadshot').checked = false;
+            document.getElementById('moneyDescription').value = '';
         }
 
         function removeMessage(index) {
@@ -522,7 +823,10 @@
                     preview = msg.text;
                     colorClass = 'system-color';
                 } else if (msg.type === 'money') {
-                    preview = msg.text;
+                    preview = msg.amount || msg.text;
+                    if (msg.description) {
+                        preview += ' ' + msg.description;
+                    }
                     colorClass = 'money-color';
                 } else {
                     const deadPrefix = msg.dead ? '*DEAD* ' : '';
@@ -607,7 +911,19 @@
 
         function downloadChat() {
             if (currentFilename) {
-                window.open(`/api/download_chat/${currentFilename}`, '_blank');
+                // Check if it's a composite file
+                if (currentFilename.includes('_composite')) {
+                    window.open(`/api/download_composite/${currentFilename}`, '_blank');
+                } else {
+                    window.open(`/api/download_chat/${currentFilename}`, '_blank');
+                }
+            }
+        }
+
+        function downloadVideo() {
+            if (currentVideoFilename || currentFilename) {
+                const filename = currentVideoFilename || currentFilename;
+                window.open(`/api/download_composite/${filename}`, '_blank');
             }
         }
 
@@ -638,51 +954,90 @@
         // Mode switching functions
         function switchMode(mode) {
             currentMode = mode;
-            
+
+            // Hide all modes
+            document.getElementById('chatMode').style.display = 'none';
+            document.getElementById('killfeedMode').style.display = 'none';
+            document.getElementById('compositeMode').style.display = 'none';
+
+            // Reset all buttons
+            document.getElementById('chatModeBtn').className = 'btn';
+            document.getElementById('killfeedModeBtn').className = 'btn';
+            document.getElementById('compositeModeBtn').className = 'btn';
+
+            // Show selected mode
             if (mode === 'chat') {
                 document.getElementById('chatMode').style.display = 'block';
-                document.getElementById('killfeedMode').style.display = 'none';
                 document.getElementById('chatModeBtn').className = 'btn btn-secondary';
-                document.getElementById('killfeedModeBtn').className = 'btn';
-            } else {
-                document.getElementById('chatMode').style.display = 'none';
+            } else if (mode === 'killfeed') {
                 document.getElementById('killfeedMode').style.display = 'block';
-                document.getElementById('chatModeBtn').className = 'btn';
                 document.getElementById('killfeedModeBtn').className = 'btn btn-secondary';
+            } else if (mode === 'composite') {
+                document.getElementById('compositeMode').style.display = 'block';
+                document.getElementById('compositeModeBtn').className = 'btn btn-secondary';
             }
         }
 
         // Killfeed functions
         function addKillfeed() {
-            const killer = document.getElementById('killerNameKF').value || 'AWP_God';
-            const victim = document.getElementById('victimNameKF').value || 'Enemy';
+            const killer = document.getElementById('killerNameKF').value || 's1mple';
+            const victim = document.getElementById('victimNameKF').value || 'NiKo';
             const killerTeam = document.getElementById('killerTeamKF').value;
             const victimTeam = document.getElementById('victimTeamKF').value;
+            const weapon = document.getElementById('weaponKF').value;
+            const assist = document.getElementById('assistNameKF').value;
+            const assistTeam = document.getElementById('assistTeamKF').value;
             const headshot = document.getElementById('headshotKF').checked;
             const wallbang = document.getElementById('wallbangKF').checked;
             const noscope = document.getElementById('noscopeKF').checked;
-            
+            const blinded = document.getElementById('blindedKF').checked;
+            const smoke = document.getElementById('smokeKF').checked;
+            const flashassist = document.getElementById('flashassistKF').checked;
+
             const killfeed = {
                 type: 'killfeed',
                 killer: killer,
                 victim: victim,
                 killer_team: killerTeam,
                 victim_team: victimTeam,
-                weapon: 'AWP',
+                weapon: weapon,
                 headshot: headshot,
                 wallbang: wallbang,
-                noscope: noscope
+                noscope: noscope,
+                blinded: blinded,
+                smoke: smoke,
+                flashassist: flashassist
             };
-            
+
+            // Add assist if provided
+            if (assist && assist.trim() !== '') {
+                killfeed.assist = assist;
+                killfeed.assist_team = assistTeam;
+            }
+
             killfeeds.push(killfeed);
             updateKillfeedList();
-            
-            // Clear form
-            document.getElementById('victimNameKF').value = 'Enemy';
+
+            // Clear modifiers only
             document.getElementById('headshotKF').checked = false;
             document.getElementById('wallbangKF').checked = false;
             document.getElementById('noscopeKF').checked = false;
+            document.getElementById('blindedKF').checked = false;
+            document.getElementById('smokeKF').checked = false;
+            document.getElementById('flashassistKF').checked = false;
+            document.getElementById('assistNameKF').value = '';
+            document.getElementById('assistTeamGroup').style.display = 'none';
         }
+
+        // Show/hide assist team dropdown based on assist name
+        document.getElementById('assistNameKF').addEventListener('input', function() {
+            const assistTeamGroup = document.getElementById('assistTeamGroup');
+            if (this.value.trim() !== '') {
+                assistTeamGroup.style.display = 'block';
+            } else {
+                assistTeamGroup.style.display = 'none';
+            }
+        });
 
         function removeKillfeed(index) {
             killfeeds.splice(index, 1);
@@ -691,21 +1046,26 @@
 
         function updateKillfeedList() {
             const container = document.getElementById('killfeedList');
-            
+
             if (killfeeds.length === 0) {
-                container.innerHTML = '<p style="text-align: center; opacity: 0.6;">No kills added yet. Add some AWP frags above!</p>';
+                container.innerHTML = '<p style="text-align: center; opacity: 0.6;">No kills added yet. Add some kills above!</p>';
                 return;
             }
-            
+
             container.innerHTML = killfeeds.map((kill, index) => {
                 let modifiers = [];
                 if (kill.headshot) modifiers.push('💀');
                 if (kill.wallbang) modifiers.push('🧱');
                 if (kill.noscope) modifiers.push('👁️');
-                
+                if (kill.blinded) modifiers.push('😵');
+                if (kill.smoke) modifiers.push('💨');
+                if (kill.flashassist) modifiers.push('⚡');
+
                 const modifierText = modifiers.length > 0 ? ` ${modifiers.join(' ')}` : '';
-                const preview = `${kill.killer} AWP${modifierText} ${kill.victim}`;
-                
+                const assistText = kill.assist ? ` + ${kill.assist}` : '';
+                const weaponName = kill.weapon.toUpperCase();
+                const preview = `${kill.killer}${assistText} ${weaponName}${modifierText} ${kill.victim}`;
+
                 return `
                     <div class="message-item">
                         <div class="message-preview kill-color">${preview}</div>
@@ -723,17 +1083,17 @@
         function loadKillfeedPreset(type) {
             if (type === 'ace') {
                 killfeeds = [
-                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy1', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
-                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy2', weapon: 'AWP', headshot: false, wallbang: true, noscope: false},
-                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy3', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
-                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy4', weapon: 'AWP', headshot: false, wallbang: false, noscope: true},
-                    {type: 'killfeed', killer: 'AWP_God', victim: 'Enemy5', weapon: 'AWP', headshot: true, wallbang: false, noscope: false}
+                    {type: 'killfeed', killer: 's1mple', victim: 'NiKo', weapon: 'ak-47', killer_team: 'TR', victim_team: 'CT', headshot: true, wallbang: false, noscope: false, blinded: false, smoke: false, flashassist: false},
+                    {type: 'killfeed', killer: 's1mple', victim: 'ZywOo', weapon: 'ak-47', killer_team: 'TR', victim_team: 'CT', headshot: false, wallbang: true, noscope: false, blinded: false, smoke: false, flashassist: false, assist: 'electronic', assist_team: 'TR'},
+                    {type: 'killfeed', killer: 's1mple', victim: 'device', weapon: 'ak-47', killer_team: 'TR', victim_team: 'CT', headshot: true, wallbang: false, noscope: false, blinded: false, smoke: false, flashassist: false},
+                    {type: 'killfeed', killer: 's1mple', victim: 'coldzera', weapon: 'deagle', killer_team: 'TR', victim_team: 'CT', headshot: true, wallbang: false, noscope: false, blinded: false, smoke: false, flashassist: false},
+                    {type: 'killfeed', killer: 's1mple', victim: 'FalleN', weapon: 'ak-47', killer_team: 'TR', victim_team: 'CT', headshot: true, wallbang: false, noscope: false, blinded: false, smoke: true, flashassist: false}
                 ];
             } else if (type === 'clutch') {
                 killfeeds = [
-                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher1', weapon: 'AWP', headshot: true, wallbang: false, noscope: false},
-                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher2', weapon: 'AWP', headshot: false, wallbang: false, noscope: true},
-                    {type: 'killfeed', killer: 'Clutch_King', victim: 'LastEnemy', weapon: 'AWP', headshot: true, wallbang: true, noscope: false}
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher1', weapon: 'awp', killer_team: 'CT', victim_team: 'TR', headshot: false, wallbang: false, noscope: false, blinded: false, smoke: false, flashassist: false},
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'Rusher2', weapon: 'awp', killer_team: 'CT', victim_team: 'TR', headshot: false, wallbang: false, noscope: true, blinded: false, smoke: false, flashassist: false},
+                    {type: 'killfeed', killer: 'Clutch_King', victim: 'LastEnemy', weapon: 'deagle', killer_team: 'CT', victim_team: 'TR', headshot: true, wallbang: true, noscope: false, blinded: false, smoke: false, flashassist: false}
                 ];
             }
             updateKillfeedList();
@@ -742,18 +1102,19 @@
         // Update generate function to handle both modes
         async function generateChat() {
             const dataToSend = currentMode === 'chat' ? messages : killfeeds;
-            
+
             if (dataToSend.length === 0) {
                 showError(`Please add at least one ${currentMode === 'chat' ? 'message' : 'kill'}!`);
                 return;
             }
-            
+
             const chatName = document.getElementById('chatName').value || 'my_custom_chat';
-            
+            const style = currentMode === 'killfeed' ? document.getElementById('styleKF').value : 'csgo';
+
             showLoading(true);
             hideError();
             hideSuccess();
-            
+
             try {
                 const response = await fetch('/api/generate_chat', {
                     method: 'POST',
@@ -763,12 +1124,13 @@
                     body: JSON.stringify({
                         messages: dataToSend,
                         name: chatName,
-                        mode: currentMode
+                        mode: currentMode,
+                        style: style
                     })
                 });
-                
+
                 const result = await response.json();
-                
+
                 if (result.success) {
                     document.getElementById('previewImage').src = result.image_data;
                     document.getElementById('previewImage').style.display = 'block';
@@ -777,6 +1139,455 @@
                     showSuccess(`${currentMode === 'chat' ? 'Chat' : 'Killfeed'} generated successfully! 🎉`);
                 } else {
                     showError(result.error || `Failed to generate ${currentMode}`);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Composite mode functions
+        let detectedBackgroundSize = { width: 1920, height: 1080 };
+
+        function detectBackgroundResolution() {
+            const file = document.getElementById('backgroundUpload').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        detectedBackgroundSize.width = img.width;
+                        detectedBackgroundSize.height = img.height;
+
+                        // Show detected resolution
+                        document.getElementById('detectedResolution').textContent = `${img.width}x${img.height}`;
+                        document.getElementById('backgroundResolutionInfo').style.display = 'block';
+
+                        // Auto-select "Match Background" option
+                        document.getElementById('canvasResolution').value = 'auto';
+
+                        console.log('Detected background resolution:', img.width, 'x', img.height);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateCanvasSize() {
+            const resolution = document.getElementById('canvasResolution').value;
+            console.log('Canvas resolution set to:', resolution);
+        }
+
+        async function generateComposite() {
+            showLoading(true);
+            hideError();
+            hideSuccess();
+
+            try {
+                // Get composite settings
+                const killfeedSource = document.getElementById('compositeKillfeedSource').value;
+                const chatSource = document.getElementById('compositeChatSource').value;
+                const resolution = document.getElementById('canvasResolution').value;
+                const style = document.getElementById('compositeStyle').value;
+                const compositeName = document.getElementById('chatName').value || 'composite';
+
+                // Determine canvas size
+                let width, height;
+                if (resolution === 'auto') {
+                    // Use detected background size
+                    width = detectedBackgroundSize.width;
+                    height = detectedBackgroundSize.height;
+                    console.log('Using auto-detected resolution:', width, 'x', height);
+                } else {
+                    [width, height] = resolution.split('x').map(Number);
+                }
+
+                // Prepare form data
+                const formData = new FormData();
+                formData.append('name', compositeName);
+                formData.append('canvas_width', width);
+                formData.append('canvas_height', height);
+                formData.append('style', style);
+
+                // Add killfeed data
+                if (killfeedSource === 'current' && killfeeds.length > 0) {
+                    formData.append('killfeed_messages', JSON.stringify(killfeeds));
+                } else {
+                    formData.append('killfeed_messages', 'null');
+                }
+
+                // Add chat data
+                if (chatSource === 'current' && messages.length > 0) {
+                    formData.append('chat_messages', JSON.stringify(messages));
+                } else {
+                    formData.append('chat_messages', 'null');
+                }
+
+                // Add uploaded images
+                const backgroundFile = document.getElementById('backgroundUpload').files[0];
+                if (backgroundFile) {
+                    formData.append('background', backgroundFile);
+                }
+
+                // Add multiple foreground files
+                const foregroundFile1 = document.getElementById('foregroundUpload1').files[0];
+                if (foregroundFile1) {
+                    formData.append('foreground1', foregroundFile1);
+                }
+
+                const foregroundFile2 = document.getElementById('foregroundUpload2').files[0];
+                if (foregroundFile2) {
+                    formData.append('foreground2', foregroundFile2);
+                }
+
+                const foregroundFile3 = document.getElementById('foregroundUpload3').files[0];
+                if (foregroundFile3) {
+                    formData.append('foreground3', foregroundFile3);
+                }
+
+                // Check if any foreground is a video
+                let hasVideo = false;
+                [foregroundFile1, foregroundFile2, foregroundFile3].forEach(file => {
+                    if (file && file.type.startsWith('video/')) {
+                        hasVideo = true;
+                    }
+                });
+                formData.append('generate_video', hasVideo);
+
+                // Get background removal preference
+                const removeBg = document.getElementById('removeForegroundBg').checked;
+                formData.append('remove_fg_background', removeBg);
+
+                // Check if at least something is provided
+                if (!backgroundFile && !foregroundFile1 && !foregroundFile2 && !foregroundFile3 && killfeedSource === 'none' && chatSource === 'none') {
+                    showError('Please provide at least one element: killfeed, chat, background, or foreground image!');
+                    showLoading(false);
+                    return;
+                }
+
+                // Send request
+                const response = await fetch('/api/generate_composite', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentFilename = result.download_path;
+                    document.getElementById('downloadSection').style.display = 'block';
+
+                    // Check if result is a video
+                    if (result.is_video) {
+                        // Hide image preview and show video message
+                        document.getElementById('previewImage').style.display = 'none';
+                        document.getElementById('previewImage').src = '';
+
+                        // Show video download button, hide edit button
+                        document.getElementById('downloadVideoBtn').style.display = 'inline-block';
+                        document.getElementById('editCompositeBtn').style.display = 'none';
+
+                        // Store video filename
+                        currentVideoFilename = result.video_path;
+
+                        showSuccess('Composite video generated successfully! 🎬 Click "Download MP4" to save.');
+                    } else {
+                        // Standard image response
+                        document.getElementById('previewImage').src = result.image_data;
+                        document.getElementById('previewImage').style.display = 'block';
+
+                        // Hide video download button
+                        document.getElementById('downloadVideoBtn').style.display = 'none';
+
+                        // Show edit button for composite mode and store element data
+                        if (currentMode === 'composite') {
+                            document.getElementById('editCompositeBtn').style.display = 'inline-block';
+
+                            // Store composite data for editor
+                            compositeEditorData.canvasWidth = width;
+                            compositeEditorData.canvasHeight = height;
+
+                            // Store element positions from result
+                            if (result.elements) {
+                                compositeEditorData.elements = result.elements;
+
+                                // Load element images
+                                if (result.elements.killfeed && result.elements.killfeed.visible) {
+                                    document.querySelector('#editorKillfeed img').src = result.elements.killfeed.image;
+                                }
+                                if (result.elements.chat && result.elements.chat.visible) {
+                                    document.querySelector('#editorChat img').src = result.elements.chat.image;
+                                }
+                                if (result.elements.foreground && result.elements.foreground.visible) {
+                                    document.querySelector('#editorForeground img').src = result.elements.foreground.image;
+                                }
+                            }
+                        } else {
+                            document.getElementById('editCompositeBtn').style.display = 'none';
+                        }
+
+                        showSuccess('Composite screenshot generated successfully! 🎉');
+                    }
+                } else {
+                    showError(result.error || 'Failed to generate composite');
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Composite Editor Variables
+        let compositeEditorData = {
+            canvasWidth: 1920,
+            canvasHeight: 1080,
+            killfeedPath: null,
+            chatPath: null,
+            foregroundPath: null,
+            backgroundPath: null,
+            elements: {
+                killfeed: { x: 0, y: 0, width: 0, height: 0, visible: false },
+                chat: { x: 0, y: 0, width: 0, height: 0, visible: false },
+                foreground: { x: 0, y: 0, width: 0, height: 0, visible: false }
+            }
+        };
+
+        let dragState = {
+            isDragging: false,
+            isResizing: false,
+            element: null,
+            startX: 0,
+            startY: 0,
+            startWidth: 0,
+            startHeight: 0,
+            startElementX: 0,
+            startElementY: 0
+        };
+
+        function openCompositeEditor() {
+            document.getElementById('compositeEditorModal').style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+
+            // Load the background image
+            const previewImg = document.getElementById('previewImage');
+            document.getElementById('editorBackgroundImage').src = previewImg.src;
+
+            // Set up canvas size based on current resolution
+            const container = document.getElementById('editorCanvasContainer');
+            const bgImg = document.getElementById('editorBackgroundImage');
+
+            // Wait for image to load
+            bgImg.onload = function() {
+                // Initialize draggable elements if they exist
+                initializeDraggableElements();
+            };
+        }
+
+        function closeCompositeEditor() {
+            document.getElementById('compositeEditorModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function initializeDraggableElements() {
+            const container = document.getElementById('editorCanvasContainer');
+            const containerRect = container.getBoundingClientRect();
+            const scale = container.offsetWidth / compositeEditorData.canvasWidth;
+
+            // Show elements if they exist in the composite
+            ['killfeed', 'chat', 'foreground'].forEach(type => {
+                const element = document.getElementById(`editor${type.charAt(0).toUpperCase() + type.slice(1)}`);
+                if (compositeEditorData.elements[type].visible) {
+                    element.style.display = 'block';
+                    element.style.left = (compositeEditorData.elements[type].x * scale) + 'px';
+                    element.style.top = (compositeEditorData.elements[type].y * scale) + 'px';
+                    element.style.width = (compositeEditorData.elements[type].width * scale) + 'px';
+                    element.style.height = (compositeEditorData.elements[type].height * scale) + 'px';
+                }
+            });
+
+            // Set up drag and resize event listeners
+            setupDragAndResize();
+        }
+
+        function setupDragAndResize() {
+            const elements = document.querySelectorAll('.draggable-element');
+
+            elements.forEach(element => {
+                const resizeHandle = element.querySelector('.resize-handle');
+
+                // Drag functionality
+                element.addEventListener('mousedown', function(e) {
+                    if (e.target === resizeHandle) return; // Don't drag when resizing
+
+                    dragState.isDragging = true;
+                    dragState.element = element;
+                    dragState.startX = e.clientX;
+                    dragState.startY = e.clientY;
+                    dragState.startElementX = element.offsetLeft;
+                    dragState.startElementY = element.offsetTop;
+
+                    element.style.opacity = '0.7';
+                    e.preventDefault();
+                });
+
+                // Resize functionality
+                if (resizeHandle) {
+                    resizeHandle.addEventListener('mousedown', function(e) {
+                        dragState.isResizing = true;
+                        dragState.element = element;
+                        dragState.startX = e.clientX;
+                        dragState.startY = e.clientY;
+                        dragState.startWidth = element.offsetWidth;
+                        dragState.startHeight = element.offsetHeight;
+
+                        e.stopPropagation();
+                        e.preventDefault();
+                    });
+                }
+            });
+
+            // Global mouse move and up
+            document.addEventListener('mousemove', function(e) {
+                if (dragState.isDragging) {
+                    const deltaX = e.clientX - dragState.startX;
+                    const deltaY = e.clientY - dragState.startY;
+
+                    dragState.element.style.left = (dragState.startElementX + deltaX) + 'px';
+                    dragState.element.style.top = (dragState.startElementY + deltaY) + 'px';
+                } else if (dragState.isResizing) {
+                    const deltaX = e.clientX - dragState.startX;
+                    const deltaY = e.clientY - dragState.startY;
+
+                    const newWidth = Math.max(50, dragState.startWidth + deltaX);
+                    const newHeight = Math.max(50, dragState.startHeight + deltaY);
+
+                    dragState.element.style.width = newWidth + 'px';
+                    dragState.element.style.height = newHeight + 'px';
+                }
+            });
+
+            document.addEventListener('mouseup', function(e) {
+                if (dragState.element) {
+                    dragState.element.style.opacity = '1';
+                }
+                dragState.isDragging = false;
+                dragState.isResizing = false;
+                dragState.element = null;
+            });
+        }
+
+        function resetCompositePositions() {
+            // Reset to default positions
+            initializeDraggableElements();
+            showSuccess('Positions reset to default!');
+        }
+
+        async function applyCompositeChanges() {
+            showLoading(true);
+            hideError();
+            hideSuccess();
+
+            try {
+                // Get current positions from the editor
+                const container = document.getElementById('editorCanvasContainer');
+                const scale = compositeEditorData.canvasWidth / container.offsetWidth;
+
+                const customPositions = {};
+
+                ['killfeed', 'chat', 'foreground'].forEach(type => {
+                    const element = document.getElementById(`editor${type.charAt(0).toUpperCase() + type.slice(1)}`);
+                    if (element.style.display !== 'none') {
+                        customPositions[type] = {
+                            x: Math.round(parseInt(element.style.left) * scale),
+                            y: Math.round(parseInt(element.style.top) * scale),
+                            width: Math.round(parseInt(element.style.width) * scale),
+                            height: Math.round(parseInt(element.style.height) * scale)
+                        };
+                    }
+                });
+
+                // Get composite settings
+                const resolution = document.getElementById('canvasResolution').value;
+                const style = document.getElementById('compositeStyle').value;
+                const compositeName = document.getElementById('chatName').value || 'composite_edited';
+
+                // Determine canvas size
+                let width, height;
+                if (resolution === 'auto') {
+                    width = detectedBackgroundSize.width;
+                    height = detectedBackgroundSize.height;
+                } else {
+                    [width, height] = resolution.split('x').map(Number);
+                }
+
+                // Prepare form data with custom positions
+                const formData = new FormData();
+                formData.append('name', compositeName);
+                formData.append('canvas_width', width);
+                formData.append('canvas_height', height);
+                formData.append('style', style);
+                formData.append('custom_positions', JSON.stringify(customPositions));
+
+                // Add killfeed/chat data
+                const killfeedSource = document.getElementById('compositeKillfeedSource').value;
+                const chatSource = document.getElementById('compositeChatSource').value;
+
+                if (killfeedSource === 'current' && killfeeds.length > 0) {
+                    formData.append('killfeed_messages', JSON.stringify(killfeeds));
+                } else {
+                    formData.append('killfeed_messages', 'null');
+                }
+
+                if (chatSource === 'current' && messages.length > 0) {
+                    formData.append('chat_messages', JSON.stringify(messages));
+                } else {
+                    formData.append('chat_messages', 'null');
+                }
+
+                // Add uploaded images
+                const backgroundFile = document.getElementById('backgroundUpload').files[0];
+                if (backgroundFile) {
+                    formData.append('background', backgroundFile);
+                }
+
+                // Add multiple foreground files
+                const foregroundFile1 = document.getElementById('foregroundUpload1').files[0];
+                if (foregroundFile1) {
+                    formData.append('foreground1', foregroundFile1);
+                }
+
+                const foregroundFile2 = document.getElementById('foregroundUpload2').files[0];
+                if (foregroundFile2) {
+                    formData.append('foreground2', foregroundFile2);
+                }
+
+                const foregroundFile3 = document.getElementById('foregroundUpload3').files[0];
+                if (foregroundFile3) {
+                    formData.append('foreground3', foregroundFile3);
+                }
+
+                // Get background removal preference
+                const removeBg = document.getElementById('removeForegroundBg').checked;
+                formData.append('remove_fg_background', removeBg);
+
+                // Send request
+                const response = await fetch('/api/generate_composite', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('previewImage').src = result.image_data;
+                    currentFilename = result.download_path;
+                    closeCompositeEditor();
+                    showSuccess('Composite regenerated with custom positions! 🎉');
+                } else {
+                    showError(result.error || 'Failed to regenerate composite');
                 }
             } catch (error) {
                 showError('Error: ' + error.message);

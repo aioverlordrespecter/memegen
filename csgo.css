@@ -58,16 +58,173 @@ body {
   .weapon {
     float: left;
   }
-  
-  .weapon.ak47 {
-    margin-top: 8px;
+
+  /* Rifles */
+  .weapon.ak-47 {
+    margin-top: 5px;
     height: 25px;
-    width: 80px;
+    width: 88px;
     background: url(http://i.imgur.com/fZlAs4p.png) no-repeat;
     background-size: cover;
     float: left;
   }
-  
+
+  .weapon.m4a4 {
+    margin-top: 5px;
+    height: 25px;
+    width: 70px;
+    background: url("https://i.imgur.com/0D6YVWy.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.m4a1s {
+    margin-top: 5px;
+    height: 25px;
+    width: 90px;
+    background: url("https://i.imgur.com/6U88lMz.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.aug {
+    margin-top: 5px;
+    height: 25px;
+    width: 70px;
+    background: url("https://i.imgur.com/knYDHsC.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.famas {
+    margin-top: 5px;
+    height: 25px;
+    width: 67px;
+    background: url("https://i.imgur.com/ZGeKmW2.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.galil {
+    margin-top: 5px;
+    height: 25px;
+    width: 90px;
+    background: url("https://i.imgur.com/CiqqMAZ.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.g3sg1 {
+    margin-top: 5px;
+    height: 25px;
+    width: 90px;
+    background: url("https://i.imgur.com/hPlVVMi.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.scar20 {
+    margin-top: 5px;
+    height: 25px;
+    width: 90px;
+    background: url("https://i.imgur.com/NQ2ERTq.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.sg {
+    margin-top: 5px;
+    height: 25px;
+    width: 73px;
+    background: url("https://i.imgur.com/NuBGmf1.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Snipers */
+  .weapon.awp {
+    margin-top: 3px;
+    height: 35px;
+    width: 120px;
+    background: url("http://i.imgur.com/i5Euh7o.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.ssg {
+    margin-top: 5px;
+    height: 25px;
+    width: 96px;
+    background: url("https://i.imgur.com/eSxUUSY.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* SMGs */
+  .weapon.mac10 {
+    margin-top: 5px;
+    height: 25px;
+    width: 35px;
+    background: url("https://i.imgur.com/0THSHsK.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.mp9 {
+    margin-top: 5px;
+    height: 25px;
+    width: 63px;
+    background: url("https://i.imgur.com/vavr8uJ.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.mp7 {
+    margin-top: 5px;
+    height: 25px;
+    width: 40px;
+    background: url("https://i.imgur.com/2evhcwS.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.mp5 {
+    margin-top: 5px;
+    height: 25px;
+    width: 60px;
+    background: url("https://i.imgur.com/gF792he.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.p90 {
+    margin-top: 5px;
+    height: 25px;
+    width: 60px;
+    background: url("https://i.imgur.com/4vgrucM.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.ump {
+    margin-top: 5px;
+    height: 25px;
+    width: 70px;
+    background: url("https://i.imgur.com/Zdoak0E.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.bizon {
+    margin-top: 5px;
+    height: 25px;
+    width: 85px;
+    background: url("https://i.imgur.com/TOoppTV.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Pistols */
   .weapon.usp {
     margin-top: 8px;
     height: 25px;
@@ -76,13 +233,260 @@ body {
     background-size: cover;
     float: left;
   }
-  
-  
-  .weapon.awp {
+
+  .weapon.glock {
+    margin-top: 8px;
+    height: 25px;
+    width: 50px;
+    background: url("https://i.imgur.com/SnbXHrD.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.p2000 {
+    margin-top: 8px;
+    height: 25px;
+    width: 35px;
+    background: url("https://i.imgur.com/drZc4cx.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.p250 {
+    margin-top: 8px;
+    height: 25px;
+    width: 35px;
+    background: url("https://i.imgur.com/zCq4FjH.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.deagle {
+    margin-top: 8px;
+    height: 25px;
+    width: 45px;
+    background: url("https://i.imgur.com/2ZSgEly.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.revolver {
+    margin-top: 5px;
+    height: 25px;
+    width: 52px;
+    background: url("https://i.imgur.com/3b16UZQ.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.elite {
+    margin-top: 5px;
+    height: 25px;
+    width: 75px;
+    background: url("https://i.imgur.com/qK87puj.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.cz {
+    margin-top: 5px;
+    height: 25px;
+    width: 40px;
+    background: url("https://i.imgur.com/DGIif9C.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.fiveseven {
+    margin-top: 5px;
+    height: 25px;
+    width: 36px;
+    background: url("https://i.imgur.com/eHov88Z.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.tec9 {
+    margin-top: 5px;
+    height: 25px;
+    width: 45px;
+    background: url("https://i.imgur.com/SQ0aWr4.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Shotguns */
+  .weapon.nova {
+    margin-top: 5px;
+    height: 25px;
+    width: 117px;
+    background: url("https://i.imgur.com/ezMFzTo.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.xm1014 {
+    margin-top: 5px;
+    height: 25px;
+    width: 117px;
+    background: url("https://i.imgur.com/1jjEovN.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.mag7 {
+    margin-top: 5px;
+    height: 25px;
+    width: 65px;
+    background: url("https://i.imgur.com/RLD7mmF.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.sawed {
+    margin-top: 5px;
+    height: 25px;
+    width: 120px;
+    background: url("https://i.imgur.com/M33patu.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Heavy */
+  .weapon.m249 {
+    margin-top: 5px;
+    height: 25px;
+    width: 80px;
+    background: url("https://i.imgur.com/YLurl0m.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.negev {
+    margin-top: 5px;
+    height: 25px;
+    width: 80px;
+    background: url("https://i.imgur.com/uZbhk2g.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Grenades & Equipment */
+  .weapon.hegranade {
+    margin-top: 8px;
+    height: 25px;
+    width: 30px;
+    background: url("https://i.imgur.com/GHMU1fp.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.molotov {
+    margin-top: 8px;
+    height: 25px;
+    width: 33px;
+    background: url("https://i.imgur.com/fSmO322.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.inferno {
+    margin-top: 8px;
+    height: 25px;
+    width: 33px;
+    background: url("https://i.imgur.com/fSmO322.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.zeus {
+    margin-top: 8px;
+    height: 25px;
+    width: 35px;
+    background: url("https://i.imgur.com/F743ogr.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Knives */
+  .weapon.bayonet {
     margin-top: 8px;
     height: 25px;
     width: 80px;
-    background: url("http://i.imgur.com/i5Euh7o.png") no-repeat;
+    background: url("https://i.imgur.com/iS36jO4.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.flip {
+    margin-top: 5px;
+    height: 25px;
+    width: 85px;
+    background: url("https://i.imgur.com/vxNpWQA.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.gut {
+    margin-top: 2px;
+    height: 25px;
+    width: 85px;
+    background: url("https://i.imgur.com/hbOpGPb.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.karambit {
+    margin-top: 2px;
+    height: 28px;
+    width: 80px;
+    background: url("https://i.imgur.com/SKIRszx.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.m9bayonet {
+    margin-top: 8px;
+    height: 25px;
+    width: 80px;
+    background: url("https://i.imgur.com/CGT0oVR.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.knifetr {
+    margin-top: 8px;
+    height: 20px;
+    width: 80px;
+    background: url("https://i.imgur.com/qTlxTwB.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.knifect {
+    margin-top: 8px;
+    height: 20px;
+    width: 80px;
+    background: url("https://i.imgur.com/wYor7X2.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  /* Special */
+  .weapon.suicide {
+    margin-top: 8px;
+    height: 25px;
+    width: 40px;
+    background: url("https://i.imgur.com/pvn31Nb.png") no-repeat;
+    background-size: cover;
+    float: left;
+  }
+
+  .weapon.burned {
+    margin-top: 8px;
+    height: 25px;
+    width: 33px;
+    background: url("https://i.imgur.com/fSmO322.png") no-repeat;
     background-size: cover;
     float: left;
   }
@@ -99,17 +503,53 @@ body {
   .wallbang {
     float: left;
   }
-  
+
   .wallbang.true {
-    margin: 8px 0px 0px 10px;
-    height: 22px;
-    width: 22px;
-    background: url(http://i.imgur.com/FmmFb28.png);
+    margin: 7px 0px 0px 6px;
+    height: 25px;
+    width: 25px;
+    background: url(https://i.imgur.com/OsKtcbP.png);
     background-size: cover;
     float: left;
   }
-  
+
   .headshot {
+    float: left;
+  }
+
+  .flashbang-assist {
+    margin: 3px 0px 0px 6px;
+    height: 30px;
+    width: 30px;
+    background-image: url(https://i.imgur.com/yjlAb7y.png);
+    background-size: cover;
+    float: left;
+  }
+
+  .blinded {
+    margin: 7px 0px 0px 6px;
+    height: 25px;
+    width: 25px;
+    background: url(https://i.imgur.com/m1a5I2K.png);
+    background-size: cover;
+    float: left;
+  }
+
+  .smoke-killfeed {
+    margin: 3px 0px 0px 6px;
+    height: 35px;
+    width: 35px;
+    background: url(https://i.imgur.com/dq4Xqua.png);
+    background-size: cover;
+    float: left;
+  }
+
+  .no-scope {
+    margin: 7px 0px 0px 6px;
+    height: 27px;
+    width: 27px;
+    background: url(https://i.imgur.com/9f6HQOS.png);
+    background-size: cover;
     float: left;
   }
   

@@ -4,27 +4,30 @@ import os
 def generate_csgo_chat(messages, output_path, width=1024, height=1024):
     """Generate authentic CS:GO style chat overlay with minimal size"""
     
-    # Try to load the actual CS:GO font (Stratum 2)
+    # Try to load the actual CS:GO font (Stratum 2 Bold)
     try:
-        font = ImageFont.truetype("Stratum2.ttf", 13)  # Copied regular font
+        font = ImageFont.truetype("stratumNo2/stratumno2_bold.otf", 16)  # Bold version (primary)
     except:
         try:
-            font = ImageFont.truetype("stratumNo2/stratumno2_regular.otf", 13)  # Original location
+            font = ImageFont.truetype("Stratum2_bold.ttf", 16)  # Copied bold font
         except:
             try:
-                font = ImageFont.truetype("stratumNo2/stratumno2_bold.otf", 13)  # Try bold
+                font = ImageFont.truetype("stratumNo2/stratumno2_regular.otf", 16)  # Fallback to regular
             except:
                 try:
-                    font = ImageFont.truetype("tahoma.ttf", 13)  # Fallback to close match
+                    font = ImageFont.truetype("Stratum2.ttf", 16)  # Fallback to regular
                 except:
                     try:
-                        font = ImageFont.truetype("arial.ttf", 13)  # Final fallback
+                        font = ImageFont.truetype("tahoma.ttf", 16)  # Fallback to close match
                     except:
-                        font = ImageFont.load_default()  # System default
+                        try:
+                            font = ImageFont.truetype("arial.ttf", 16)  # Final fallback
+                        except:
+                            font = ImageFont.load_default()  # System default
     
     # Calculate the actual size needed for the chat
-    line_height = 16  # CS:GO line spacing
-    padding = 4  # Small padding around text
+    line_height = 19  # CS:GO line spacing
+    padding = 0  # No padding - tight crop to text only
     
     # First pass: calculate dimensions
     max_width = 0
@@ -60,7 +63,9 @@ def generate_csgo_chat(messages, output_path, width=1024, height=1024):
         elif msg_type == 'system':
             full_text = message.get('text', 'System message')
         elif msg_type == 'money':
-            full_text = message.get('text', '+$300')
+            amount = message.get('amount', message.get('text', '+$300'))
+            description = message.get('description', '')
+            full_text = f"{amount} {description}" if description else amount
         else:
             player = message.get('player', 'Player')
             text = message.get('text', 'message')
@@ -153,9 +158,17 @@ def generate_csgo_chat(messages, output_path, width=1024, height=1024):
             draw.text((chat_x, y_pos), text, font=font, fill=colors['system'])
             
         elif msg_type == 'money':
-            # Money reward messages
-            text = message.get('text', '+$300')
-            draw.text((chat_x, y_pos), text, font=font, fill=colors['money'])
+            # Money reward messages - green amount + optional white description
+            amount = message.get('amount', message.get('text', '+$300'))
+            description = message.get('description', '')
+
+            # Draw green amount
+            draw.text((chat_x, y_pos), amount, font=font, fill=colors['money'])
+
+            # Draw white description if provided
+            if description:
+                amount_width = draw.textbbox((0, 0), amount, font=font)[2]
+                draw.text((chat_x + amount_width + 5, y_pos), description, font=font, fill=colors['all'])
             
         else:
             # Regular all chat
